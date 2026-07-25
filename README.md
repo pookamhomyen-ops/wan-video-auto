@@ -56,3 +56,4 @@ wan-video-auto/
 │   └── screenshots/
 └── package.json
 ```
+"# wan-video-auto"  
