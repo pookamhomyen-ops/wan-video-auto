@@ -1,0 +1,27 @@
+{
+  "accounts": [
+    "White",
+    "ฤดูเก็บเกี่ยว"
+  ],
+  "promptHistory": [],
+  "chromeWindow": {
+    "width": 1366,
+    "height": 768
+  },
+  "chromeZoom": 100,
+  "timing": {
+    "afterSubmitWaitMs": 5000,
+    "stepDelayMinMs": 1000,
+    "stepDelayMaxMs": 3000,
+    "pageLoadTimeoutMs": 30000,
+    "retryCount": 3
+  },
+  "chromeExecutablePath": "",
+  "targetUrl": "https://create.wan.video/generate",
+  "selectors": {
+    "chromeProfileCardByName": "",
+    "checkInButtonText": "Check in",
+    "promptPlaceholder": "Describe the action and atmosphere...",
+    "generateButtonText": "Generate"
+  }
+}

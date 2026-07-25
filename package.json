@@ -1,0 +1,13 @@
+{
+  "name": "wan-video-auto",
+  "version": "1.0.0",
+  "description": "Wan Video Auto - ระบบสั่งงานอัตโนมัติหลายบัญชี Google ผ่าน Chrome/AutoHotkey",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

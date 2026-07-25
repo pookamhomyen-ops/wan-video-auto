@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wan Video Auto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark"><i data-lucide="waves"></i></span>
+        <div class="brand-text">
+          <strong>Wan Auto</strong>
+          <span>control panel</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="tabs">
+        <button class="tab active" data-tab="run" data-title="ทำงาน">
+          <i data-lucide="play-circle"></i><span>ทำงาน</span>
+        </button>
+        <button class="tab" data-tab="setup" data-title="ตั้งค่า">
+          <i data-lucide="sliders-horizontal"></i><span>ตั้งค่า</span>
+        </button>
+        <button class="tab" data-tab="history" data-title="ประวัติ">
+          <i data-lucide="history"></i><span>ประวัติ</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="storage-pill" title="พื้นที่ประวัติที่ใช้ไป">
+          <i data-lucide="database"></i>
+          <span id="storageValue">-- MB</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <main class="main">
+      <header class="page-head">
+        <h1 id="pageTitle">ทำงาน</h1>
+      </header>
+
+      <!-- ===== แท็บ: ทำงาน ===== -->
+      <section class="view active" id="view-run">
+
+        <div class="panel">
+          <div class="panel-head">
+            <i data-lucide="git-branch"></i>
+            <h2>คิวบัญชี</h2>
+          </div>
+          <div class="rail-wrap">
+            <div class="rail" id="accountRail"><!-- nodes injected by JS --></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <i data-lucide="terminal-square"></i>
+            <h2>ควบคุม</h2>
+          </div>
+          <div class="run-hero">
+            <button class="mega-btn" id="btnStart" title="เริ่ม">
+              <i data-lucide="play"></i>
+            </button>
+            <div class="hero-side">
+              <button class="icon-btn" id="btnPause" disabled title="พัก"><i data-lucide="pause"></i></button>
+              <button class="icon-btn" id="btnResume" disabled title="ทำต่อ"><i data-lucide="skip-forward"></i></button>
+              <button class="icon-btn danger" id="btnStop" disabled title="หยุด"><i data-lucide="square"></i></button>
+            </div>
+            <div class="status-block">
+              <div class="status-line">
+                <span id="progressLabel">พร้อมเริ่มทำงาน</span>
+                <span class="status-count" id="progressCount">0 / 0</span>
+              </div>
+              <div class="current-account-card" id="currentAccountCard" hidden>
+                <span class="pulse-dot"></span>
+                <div>
+                  <div class="ca-name" id="currentAccountName">-</div>
+                  <div class="ca-step" id="currentStepText">-</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel-flush">
+          <div class="panel-head">
+            <i data-lucide="scroll-text"></i>
+            <h2>Console</h2>
+          </div>
+          <div class="log-console" id="liveConsole"></div>
+        </div>
+
+      </section>
+
+      <!-- ===== แท็บ: ตั้งค่า ===== -->
+      <section class="view" id="view-setup">
+
+        <div class="panel">
+          <div class="panel-head"><span class="idx">01</span><h2>พร้อมต์</h2></div>
+          <p class="panel-sub">วางแบบ 1) ... 2) ... ระบบแยกให้เอง — เรียงลำดับให้ตรงกับบัญชีด้านล่าง</p>
+          <textarea id="promptInput" rows="7" placeholder="1) พร้อมต์แรก&#10;2) พร้อมต์ที่สอง"></textarea>
+          <div class="panel-foot">
+            <button class="pill-btn" id="btnSubmitPrompts">บันทึก</button>
+            <span class="hint" id="promptCountHint">ยังไม่มีพร้อมต์</span>
+            <div class="history-dropdown-wrap">
+              <button class="icon-btn small" id="btnPromptHistory" title="พร้อมต์เก่า">
+                <i data-lucide="clock"></i>
+              </button>
+              <div class="history-dropdown" id="promptHistoryDropdown" hidden>
+                <div class="empty-state" style="padding:20px;"><span>ยังไม่มีพร้อมต์เก่า</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="idx">02</span><h2>ลำดับบัญชี</h2>
+            <div class="panel-actions">
+              <button class="icon-btn small" id="btnResetAccounts" title="รีเซ็ต - ดึงบัญชี Chrome ทั้งหมดกลับมา"><i data-lucide="rotate-ccw"></i></button>
+            </div>
+          </div>
+          <p class="panel-sub">เลือกจากโปรไฟล์ Chrome ที่มีในเครื่อง — เรียงลำดับ N จะได้พร้อมต์ที่ N</p>
+          <p class="panel-sub" id="resetStatusHint" style="display:none;"></p>
+
+          <div class="account-list" id="accountList">
+            <!-- rows injected by JS -->
+          </div>
+
+          <p class="hint" style="margin:14px 0 8px;">แตะบัญชีด้านล่างเพื่อเพิ่มเข้าคิว</p>
+          <div class="avatar-grid" id="accountPicker">
+            <!-- avatar buttons injected by JS -->
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span class="idx">03</span><h2>การแสดงผล</h2></div>
+          <p class="panel-sub">ต้องตรงกับความละเอียดจอและ zoom จริงตอนใช้งาน ไม่งั้นตำแหน่งคลิกจะเพี้ยน</p>
+
+          <div class="field-row">
+            <label for="resolutionPreset">ความละเอียดหน้าจอ</label>
+            <select id="resolutionPreset">
+              <option value="1366x768">1366 x 768 (ค่าเริ่มต้น)</option>
+              <option value="1920x1080">1920 x 1080</option>
+              <option value="1280x720">1280 x 720</option>
+              <option value="custom">กำหนดเอง...</option>
+            </select>
+          </div>
+          <div class="custom-res-row" id="customResRow" hidden>
+            <input type="text" id="customWidth" placeholder="กว้าง (px)" />
+            <span>x</span>
+            <input type="text" id="customHeight" placeholder="สูง (px)" />
+          </div>
+
+          <div class="field-row">
+            <label for="zoomPreset">Zoom ของ Chrome</label>
+            <select id="zoomPreset">
+              <option value="80">80%</option>
+              <option value="90">90%</option>
+              <option value="100" selected>100% (ค่าเริ่มต้น)</option>
+              <option value="110">110%</option>
+              <option value="125">125%</option>
+              <option value="custom">กำหนดเอง...</option>
+            </select>
+          </div>
+          <div class="custom-res-row" id="customZoomRow" hidden>
+            <input type="text" id="customZoom" placeholder="เช่น 105" />
+            <span>%</span>
+          </div>
+
+          <div class="panel-foot">
+            <button class="pill-btn" id="btnSaveDisplay">บันทึก</button>
+            <button class="pill-btn danger-btn" id="btnResetSettings">รีเซ็ตเป็นค่าเริ่มต้น</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===== แท็บ: ประวัติ ===== -->
+      <section class="view" id="view-history">
+        <div class="panel">
+          <div class="panel-head">
+            <i data-lucide="history"></i>
+            <h2>ประวัติการทำงาน</h2>
+            <div class="panel-actions">
+              <button class="icon-btn small" id="btnRefreshHistory" title="รีเฟรช"><i data-lucide="refresh-cw"></i></button>
+              <button class="icon-btn small danger" id="btnClearHistory" title="ลบทั้งหมด"><i data-lucide="trash-2"></i></button>
+            </div>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="empty-state"><i data-lucide="inbox"></i><span>ยังไม่มีประวัติ</span></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
